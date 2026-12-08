@@ -1,2 +1,74 @@
-**/__pycache__/
-backend/db.sqlite3
+
+# =========================
+# Python
+# =========================
+
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Python tools and caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# =========================
+# Django
+# =========================
+
+# Local database
+/backend/db.sqlite3
+
+# User-uploaded files
+/backend/media/
+
+# Generated static files
+/backend/staticfiles/
+
+# Logs
+*.log
+
+# Backend secrets
+/backend/.env
+/backend/.env.*
+
+# Keep example configuration
+!/backend/.env.example
+
+# =========================
+# Node / Vite
+# =========================
+
+/frontend/node_modules/
+/frontend/dist/
+/frontend/.vite/
+
+# Local environment overrides
+/frontend/.env.local
+/frontend/.env.*.local
+
+# NPM logs
+/frontend/npm-debug.log*
+/frontend/yarn-debug.log*
+/frontend/pnpm-debug.log*
+
+# =========================
+# Operating System
+# =========================
+
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# =========================
+# IDEs
+# =========================
+
+.idea/
