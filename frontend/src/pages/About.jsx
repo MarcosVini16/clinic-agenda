@@ -1,0 +1,11 @@
+import NavBar from "../components/NavBar/NavBar";
+
+export default function About() {
+    return (
+        <div>
+            <NavBar />
+            <h1>About the Clinic Agenda</h1>
+            <p>This application is designed to help manage appointments efficiently.</p>
+        </div>
+    );
+}
