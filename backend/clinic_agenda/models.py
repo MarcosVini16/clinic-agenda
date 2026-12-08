@@ -42,8 +42,13 @@ class Appointment(models.Model):
     def clean(self):
         super().clean()
 
+        if self.date is None or self.time is None:
+            raise ValidationError({
+                "date": "Date and time must be provided for the appointment."
+            })
+
         # Ensure the appointment date is not in the past
-        appointment_datetime = timezone.datetime.combine(self.date, self.time)
+        appointment_datetime = timezone.make_aware(timezone.datetime.combine(self.date, self.time))
 
         if appointment_datetime < timezone.now():
             raise ValidationError({
