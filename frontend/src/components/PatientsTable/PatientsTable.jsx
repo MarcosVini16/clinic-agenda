@@ -1,8 +1,8 @@
 import {useState, useEffect} from 'react';
 import {getPatients} from '../../services/patients';
-import './PatientList.css';
+import './PatientsTable.css';
 
-export default function PatientList() {
+export default function PatientsTable() {
     const [patients, setPatients] = useState([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
@@ -36,8 +36,8 @@ export default function PatientList() {
     }
 
     return (
-        <div className="patient-list">
-            <table className='patient-table'>
+        <div className="patients-table-div">
+            <table className="patients-table">
                 <thead>
                     <tr>
                         <th>Name</th>
