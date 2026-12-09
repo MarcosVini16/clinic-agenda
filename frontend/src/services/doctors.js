@@ -1,7 +1,5 @@
 import { apiFetch } from "./api";
 
-import { apiFetch } from './api';
-
 export function getDoctors() {
     return apiFetch('/doctors/');
 }
