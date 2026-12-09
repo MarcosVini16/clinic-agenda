@@ -1,5 +1,6 @@
 import {useState, useEffect} from 'react';
 import {getPatients} from '../../services/patients';
+import './PatientList.css';
 
 export default function PatientList() {
     const [patients, setPatients] = useState([]);
@@ -8,11 +9,9 @@ export default function PatientList() {
 
     useEffect(() => {
         async function fetchPatients() {
-            console.log('Fetching patients...');
             try {
                 const data = await getPatients();
                 setPatients(data);
-                console.log('Fetched patients:', data);
             } catch (error) {
                 console.error('Error fetching patients:', error);
                 setError(error);
@@ -24,6 +23,10 @@ export default function PatientList() {
         fetchPatients();
     }, []);
 
+    const formatCPF = (cpf) => {
+        return cpf.replace(/(\d{3})(\d{3})(\d{3})(\d{2})/, '$1.$2.$3-$4'); // Example: 12345678901 -> 123.456.789-01
+    }
+    
     if (loading) {
         return <div>Loading patients...</div>;
     }
@@ -34,13 +37,26 @@ export default function PatientList() {
 
     return (
         <div className="patient-list">
-            <ul>
-                {patients.map((patient) => (
-                    <li key={patient.id}>
-                        {patient.first_name} {patient.last_name}
-                    </li>
-                ))}
-            </ul>
+            <table className='patient-table'>
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>CPF</th>
+                        <th>Birth Date</th>
+                        <th>Phone Number</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {patients.map((patient) => (
+                        <tr key={patient.id}>
+                            <td>{patient.name}</td>
+                            <td>{formatCPF(patient.cpf)}</td>
+                            <td>{patient.date_of_birth}</td>
+                            <td>{patient.phone_number}</td>
+                        </tr>
+                    ))}
+                </tbody>
+            </table>
         </div>
     );
 }

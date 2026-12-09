@@ -1,3 +1,10 @@
 .patient-list {
     padding: 20px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+.patient-table {
+    width: 100%;
+    border-collapse: collapse;
 }
