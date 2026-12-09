@@ -11,6 +11,13 @@ class PatientSerializer(serializers.ModelSerializer):
         model = Patient
         fields = '__all__'
 
+    def to_representation(self, instance):
+        representation = super().to_representation(instance)
+        if representation.get("cpf"):
+            cpf : str = representation["cpf"]
+            representation["cpf"] = "*" * 9 + cpf[-2:]
+        return representation
+
 class AppointmentSerializer(serializers.ModelSerializer):
     class Meta:
         model = Appointment

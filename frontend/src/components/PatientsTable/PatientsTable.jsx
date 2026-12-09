@@ -24,7 +24,14 @@ export default function PatientsTable() {
     }, []);
 
     const formatCPF = (cpf) => {
-        return cpf.replace(/(\d{3})(\d{3})(\d{3})(\d{2})/, '$1.$2.$3-$4'); // Example: 12345678901 -> 123.456.789-01
+        // Accepts digits or mask asterisks. Example: *********43 -> ***.***.***-43
+        return cpf.replace(/^([\d*]{3})([\d*]{3})([\d*]{3})([\d*]{2})$/, '$1.$2.$3-$4');
+    }
+
+    const formatDate = (dateString) => { // Format date to Brazilian format (DD/MM/YYYY)
+        if (!dateString) return '';
+        const date = new Date(dateString);
+        return date.toLocaleDateString('pt-BR');
     }
     
     if (loading) {
@@ -51,7 +58,7 @@ export default function PatientsTable() {
                         <tr key={patient.id}>
                             <td>{patient.name}</td>
                             <td>{formatCPF(patient.cpf)}</td>
-                            <td>{patient.date_of_birth}</td>
+                            <td>{formatDate(patient.date_of_birth)}</td>
                             <td>{patient.phone_number}</td>
                         </tr>
                     ))}
