@@ -28,6 +28,7 @@ export default function NavBar() {
                 <NavButton to="/about">About</NavButton>
                 <NavButton to="/appointments">Appointments</NavButton>
                 <NavButton to="/patients">Patients</NavButton>
+                <NavButton to="/doctors">Doctors</NavButton>
             </div>
         );
 

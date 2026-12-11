@@ -2,7 +2,7 @@ import {useState, useEffect} from 'react';
 import {getPatients} from '../../services/patients';
 import './PatientsTable.css';
 
-export default function PatientsTable() {
+export default function PatientsTable({refreshKey}) {
     const [patients, setPatients] = useState([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
@@ -21,7 +21,7 @@ export default function PatientsTable() {
         }
 
         fetchPatients();
-    }, []);
+    }, [refreshKey]);
 
     const formatCPF = (cpf) => {
         // Accepts digits or mask asterisks. Example: *********43 -> ***.***.***-43

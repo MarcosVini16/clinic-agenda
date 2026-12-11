@@ -8,6 +8,7 @@ import AppointmentForm from "../components/AppointmentForm/AppointmentForm";
  */
 export default function Appointments() {
     const [showForm, setShowForm] = useState(false);
+    const [refreshKey, setRefreshKey] = useState(0);
     return (
         <div>
             <NavBar />
@@ -15,8 +16,8 @@ export default function Appointments() {
             <button className="form-toggle-btn" onClick={() => setShowForm(!showForm)}>
                 {showForm ? 'Hide Form' : 'Show Form'}
             </button>
-            {showForm && <AppointmentForm />}
-            <AppointmentsTable />
+            {showForm && <AppointmentForm onCreated={() => setRefreshKey(k => k + 1)} />}
+            <AppointmentsTable refreshKey={refreshKey} />
         </div>
     );
 }

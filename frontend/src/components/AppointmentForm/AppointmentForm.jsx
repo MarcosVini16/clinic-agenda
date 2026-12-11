@@ -4,7 +4,7 @@ import {getDoctors} from '../../services/doctors';
 import {getPatients} from '../../services/patients';
 import './AppointmentForm.css';
 
-export default function AppointmentForm() {
+export default function AppointmentForm({onCreated}) {
     const [doctors, setDoctors] = useState([]);
     const [patients, setPatients] = useState([]);
     const [formData, setFormData] = useState({
@@ -48,6 +48,7 @@ export default function AppointmentForm() {
         try {
             await createAppointment(formData);
             alert('Appointment created successfully!');
+            onCreated?.();
             setFormData({
                 doctor: '',
                 patient: '',
@@ -73,7 +74,7 @@ export default function AppointmentForm() {
         <form onSubmit={handleSubmit} className="appointment-form">
             <div>
                 <label htmlFor="doctor">Doctor:</label>
-                <select name="doctor" value={formData.doctor_id} onChange={handleChange} required>
+                <select name="doctor" value={formData.doctor} onChange={handleChange} required>
                     <option value="">Select a doctor</option>
                     {doctors.map(doctor => (
                         <option key={doctor.id} value={doctor.id}>{doctor.name}</option>
@@ -82,7 +83,7 @@ export default function AppointmentForm() {
             </div>
             <div>
                 <label htmlFor="patient">Patient:</label>
-                <select name="patient" value={formData.patient_id} onChange={handleChange} required>
+                <select name="patient" value={formData.patient} onChange={handleChange} required>
                     <option value="">Select a patient</option>
                     {patients.map(patient => (
                         <option key={patient.id} value={patient.id}>{patient.name}</option>
@@ -102,7 +103,7 @@ export default function AppointmentForm() {
                 <select name="status" value={formData.status} onChange={handleChange} required>
                     <option value="Scheduled">Scheduled</option>
                     <option value="Completed">Completed</option>
-                    <option value="Canceled">Canceled</option>
+                    <option value="Cancelled">Cancelled</option>
                 </select>
             </div>
             <div>

@@ -4,7 +4,7 @@ import {getDoctors} from '../../services/doctors';
 import {getPatients} from '../../services/patients';
 import './AppointmentsTable.css';
 
-export default function AppointmentsTable() {
+export default function AppointmentsTable({refreshKey}) {
     const [appointments, setAppointments] = useState([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
@@ -39,7 +39,7 @@ export default function AppointmentsTable() {
         }
 
         fetchAppointments();
-    }, []);
+    }, [refreshKey]);
 
     if (loading) {
         return <div>Loading appointments...</div>;
