@@ -1,6 +1,5 @@
 import {useState} from 'react';
 import {createDoctor} from '../../services/doctors';
-import './DoctorForm.css';
 
 const EMPTY_FORM = {
     name: '',
@@ -33,13 +32,13 @@ export default function DoctorForm({onCreated}) {
     };
 
     return (
-        <form onSubmit={handleSubmit} className="doctor-form">
-            <div>
-                <label htmlFor="name">Name:</label>
+        <form onSubmit={handleSubmit} className="form">
+            <div className="field">
+                <label htmlFor="name">Name</label>
                 <input type="text" id="name" name="name" value={formData.name} onChange={handleChange} maxLength={50} required />
             </div>
-            <div>
-                <label htmlFor="crm">CRM:</label>
+            <div className="field">
+                <label htmlFor="crm">CRM</label>
                 <input
                     type="text"
                     id="crm"
@@ -52,12 +51,12 @@ export default function DoctorForm({onCreated}) {
                     required
                 />
             </div>
-            <div>
-                <label htmlFor="specialty">Specialty:</label>
+            <div className="field">
+                <label htmlFor="specialty">Specialty</label>
                 <input type="text" id="specialty" name="specialty" value={formData.specialty} onChange={handleChange} maxLength={50} required />
             </div>
-            <div>
-                <button type="submit" className="submit-btn">Create Doctor</button>
+            <div className="form-actions">
+                <button type="submit" className="btn btn-primary">Create Doctor</button>
             </div>
         </form>
     );

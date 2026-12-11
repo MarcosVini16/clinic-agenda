@@ -5,10 +5,15 @@ import Navbar from "../components/NavBar/NavBar";
  */
 export default function Home() {
     return (
-        <div>
+        <div className="page">
             <Navbar />
-            <h1>Welcome to the Clinic Agenda</h1>
-            <p>This is the home page.</p>
+            <main className="container">
+                <section className="card hero">
+                    <span className="hero-eyebrow">Clinic Agenda</span>
+                    <h1>Welcome to the Clinic Agenda</h1>
+                    <p>This is the home page.</p>
+                </section>
+            </main>
         </div>
     );
 }

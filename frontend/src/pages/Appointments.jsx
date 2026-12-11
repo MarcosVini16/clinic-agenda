@@ -10,14 +10,29 @@ export default function Appointments() {
     const [showForm, setShowForm] = useState(false);
     const [refreshKey, setRefreshKey] = useState(0);
     return (
-        <div>
+        <div className="page">
             <NavBar />
-            <h1>Appointments</h1>
-            <button className="form-toggle-btn" onClick={() => setShowForm(!showForm)}>
-                {showForm ? 'Hide Form' : 'Show Form'}
-            </button>
-            {showForm && <AppointmentForm onCreated={() => setRefreshKey(k => k + 1)} />}
-            <AppointmentsTable refreshKey={refreshKey} />
+            <main className="container">
+                <header className="page-header">
+                    <div>
+                        <h1>Appointments</h1>
+                        <p className="page-subtitle">Schedule and track patient appointments.</p>
+                    </div>
+                    <button
+                        className={showForm ? 'btn btn-secondary' : 'btn btn-primary'}
+                        onClick={() => setShowForm(!showForm)}
+                    >
+                        {showForm ? 'Close' : '+ New Appointment'}
+                    </button>
+                </header>
+                {showForm && (
+                    <section className="card">
+                        <h2 className="card-title">New appointment</h2>
+                        <AppointmentForm onCreated={() => setRefreshKey(k => k + 1)} />
+                    </section>
+                )}
+                <AppointmentsTable refreshKey={refreshKey} />
+            </main>
         </div>
     );
 }

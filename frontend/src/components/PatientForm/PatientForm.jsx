@@ -1,6 +1,5 @@
 import {useState} from 'react';
 import {createPatient} from '../../services/patients';
-import './PatientForm.css';
 
 const EMPTY_FORM = {
     name: '',
@@ -38,13 +37,13 @@ export default function PatientForm({onCreated}) {
     };
 
     return (
-        <form onSubmit={handleSubmit} className="patient-form">
-            <div>
-                <label htmlFor="name">Name:</label>
+        <form onSubmit={handleSubmit} className="form">
+            <div className="field">
+                <label htmlFor="name">Name</label>
                 <input type="text" id="name" name="name" value={formData.name} onChange={handleChange} maxLength={50} required />
             </div>
-            <div>
-                <label htmlFor="cpf">CPF:</label>
+            <div className="field">
+                <label htmlFor="cpf">CPF</label>
                 <input
                     type="text"
                     id="cpf"
@@ -57,12 +56,12 @@ export default function PatientForm({onCreated}) {
                     required
                 />
             </div>
-            <div>
-                <label htmlFor="date_of_birth">Birth Date:</label>
+            <div className="field">
+                <label htmlFor="date_of_birth">Birth Date</label>
                 <input type="date" id="date_of_birth" name="date_of_birth" value={formData.date_of_birth} onChange={handleChange} required />
             </div>
-            <div>
-                <label htmlFor="phone_number">Phone Number:</label>
+            <div className="field">
+                <label htmlFor="phone_number">Phone Number</label>
                 <input
                     type="tel"
                     id="phone_number"
@@ -74,8 +73,8 @@ export default function PatientForm({onCreated}) {
                     required
                 />
             </div>
-            <div>
-                <button type="submit" className="submit-btn">Create Patient</button>
+            <div className="form-actions">
+                <button type="submit" className="btn btn-primary">Create Patient</button>
             </div>
         </form>
     );

@@ -2,7 +2,6 @@ import {useState, useEffect} from 'react';
 import {createAppointment} from '../../services/appointments';
 import {getDoctors} from '../../services/doctors';
 import {getPatients} from '../../services/patients';
-import './AppointmentForm.css';
 
 export default function AppointmentForm({onCreated}) {
     const [doctors, setDoctors] = useState([]);
@@ -63,51 +62,51 @@ export default function AppointmentForm({onCreated}) {
     };
 
     if (loading) {
-        return <div>Loading...</div>;
+        return <div className="state">Loading...</div>;
     }
 
     if (error) {
-        return <div>Error loading data. Please try again later.</div>;
+        return <div className="state state--error">Error loading data. Please try again later.</div>;
     }
 
     return (
-        <form onSubmit={handleSubmit} className="appointment-form">
-            <div>
-                <label htmlFor="doctor">Doctor:</label>
-                <select name="doctor" value={formData.doctor} onChange={handleChange} required>
+        <form onSubmit={handleSubmit} className="form">
+            <div className="field">
+                <label htmlFor="doctor">Doctor</label>
+                <select id="doctor" name="doctor" value={formData.doctor} onChange={handleChange} required>
                     <option value="">Select a doctor</option>
                     {doctors.map(doctor => (
                         <option key={doctor.id} value={doctor.id}>{doctor.name}</option>
                     ))}
                 </select>
             </div>
-            <div>
-                <label htmlFor="patient">Patient:</label>
-                <select name="patient" value={formData.patient} onChange={handleChange} required>
+            <div className="field">
+                <label htmlFor="patient">Patient</label>
+                <select id="patient" name="patient" value={formData.patient} onChange={handleChange} required>
                     <option value="">Select a patient</option>
                     {patients.map(patient => (
                         <option key={patient.id} value={patient.id}>{patient.name}</option>
                     ))}
                 </select>
             </div>
-            <div>
-                <label htmlFor="date">Date:</label>
-                <input type="date" name="date" value={formData.date} onChange={handleChange} required />
+            <div className="field">
+                <label htmlFor="date">Date</label>
+                <input type="date" id="date" name="date" value={formData.date} onChange={handleChange} required />
             </div>
-            <div>
-                <label htmlFor="time">Time:</label>
-                <input type="time" name="time" value={formData.time} onChange={handleChange} required />
+            <div className="field">
+                <label htmlFor="time">Time</label>
+                <input type="time" id="time" name="time" value={formData.time} onChange={handleChange} required />
             </div>
-            <div>
-                <label htmlFor="status">Status:</label>
-                <select name="status" value={formData.status} onChange={handleChange} required>
+            <div className="field">
+                <label htmlFor="status">Status</label>
+                <select id="status" name="status" value={formData.status} onChange={handleChange} required>
                     <option value="Scheduled">Scheduled</option>
                     <option value="Completed">Completed</option>
                     <option value="Cancelled">Cancelled</option>
                 </select>
             </div>
-            <div>
-                    <button type="submit" className="submit-btn">Create Appointment</button>
+            <div className="form-actions">
+                <button type="submit" className="btn btn-primary">Create Appointment</button>
             </div>
         </form>
     );

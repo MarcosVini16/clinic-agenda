@@ -1,6 +1,5 @@
 import {useState, useEffect} from 'react';
 import {getDoctors} from '../../services/doctors';
-import './DoctorsTable.css';
 
 export default function DoctorsTable({refreshKey}) {
     const [doctors, setDoctors] = useState([]);
@@ -24,33 +23,39 @@ export default function DoctorsTable({refreshKey}) {
     }, [refreshKey]);
 
     if (loading) {
-        return <div>Loading doctors...</div>;
+        return <div className="card state">Loading doctors...</div>;
     }
 
     if (error) {
-        return <div>Error loading doctors. Please try again later.</div>;
+        return <div className="card state state--error">Error loading doctors. Please try again later.</div>;
+    }
+
+    if (doctors.length === 0) {
+        return <div className="card state">No doctors registered yet.</div>;
     }
 
     return (
-        <div className="doctors-table-div">
-            <table className="doctors-table">
-                <thead>
-                    <tr>
-                        <th>Name</th>
-                        <th>CRM</th>
-                        <th>Specialty</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    {doctors.map((doctor) => (
-                        <tr key={doctor.id}>
-                            <td>{doctor.name}</td>
-                            <td>{doctor.crm}</td>
-                            <td>{doctor.specialty}</td>
+        <div className="card card--flush">
+            <div className="table-wrapper">
+                <table className="data-table">
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>CRM</th>
+                            <th>Specialty</th>
                         </tr>
-                    ))}
-                </tbody>
-            </table>
+                    </thead>
+                    <tbody>
+                        {doctors.map((doctor) => (
+                            <tr key={doctor.id}>
+                                <td>{doctor.name}</td>
+                                <td className="mono">{doctor.crm}</td>
+                                <td>{doctor.specialty}</td>
+                            </tr>
+                        ))}
+                    </tbody>
+                </table>
+            </div>
         </div>
     );
 }

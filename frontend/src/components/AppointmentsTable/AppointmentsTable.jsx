@@ -2,7 +2,6 @@ import {useState, useEffect} from 'react';
 import {getAppointments} from '../../services/appointments';
 import {getDoctors} from '../../services/doctors';
 import {getPatients} from '../../services/patients';
-import './AppointmentsTable.css';
 
 export default function AppointmentsTable({refreshKey}) {
     const [appointments, setAppointments] = useState([]);
@@ -42,37 +41,47 @@ export default function AppointmentsTable({refreshKey}) {
     }, [refreshKey]);
 
     if (loading) {
-        return <div>Loading appointments...</div>;
+        return <div className="card state">Loading appointments...</div>;
     }
 
     if (error) {
-        return <div>Error loading appointments. Please try again later.</div>;
+        return <div className="card state state--error">Error loading appointments. Please try again later.</div>;
+    }
+
+    if (appointments.length === 0) {
+        return <div className="card state">No appointments registered yet.</div>;
     }
 
     return (
-        <div className="appointments-table-div">
-            <table className="appointments-table">
-                <thead>
-                    <tr>
-                        <th>Patient Name</th>
-                        <th>Doctor Name</th>
-                        <th>Date</th>
-                        <th>Time</th>
-                        <th>Status</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    {appointments.map((appointment) => (
-                        <tr key={appointment.id}>
-                            <td>{appointment.patient_name}</td>
-                            <td>{appointment.doctor_name}</td>
-                            <td>{appointment.date}</td>
-                            <td>{appointment.time}</td>
-                            <td>{appointment.status}</td>
+        <div className="card card--flush">
+            <div className="table-wrapper">
+                <table className="data-table">
+                    <thead>
+                        <tr>
+                            <th>Patient Name</th>
+                            <th>Doctor Name</th>
+                            <th>Date</th>
+                            <th>Time</th>
+                            <th>Status</th>
                         </tr>
-                    ))}
-                </tbody>
-            </table>
+                    </thead>
+                    <tbody>
+                        {appointments.map((appointment) => (
+                            <tr key={appointment.id}>
+                                <td>{appointment.patient_name}</td>
+                                <td>{appointment.doctor_name}</td>
+                                <td>{appointment.date}</td>
+                                <td>{appointment.time}</td>
+                                <td>
+                                    <span className={`badge badge--${appointment.status?.toLowerCase()}`}>
+                                        {appointment.status}
+                                    </span>
+                                </td>
+                            </tr>
+                        ))}
+                    </tbody>
+                </table>
+            </div>
         </div>
     );
 }

@@ -10,14 +10,29 @@ export default function Doctors() {
     const [showForm, setShowForm] = useState(false);
     const [refreshKey, setRefreshKey] = useState(0);
     return (
-        <div className="doctors">
+        <div className="page">
             <NavBar />
-            <h1>Doctors</h1>
-            <button className="form-toggle-btn" onClick={() => setShowForm(!showForm)}>
-                {showForm ? 'Hide Form' : 'Show Form'}
-            </button>
-            {showForm && <DoctorForm onCreated={() => setRefreshKey(k => k + 1)} />}
-            <DoctorsTable refreshKey={refreshKey} />
+            <main className="container">
+                <header className="page-header">
+                    <div>
+                        <h1>Doctors</h1>
+                        <p className="page-subtitle">Manage the doctors working at the clinic.</p>
+                    </div>
+                    <button
+                        className={showForm ? 'btn btn-secondary' : 'btn btn-primary'}
+                        onClick={() => setShowForm(!showForm)}
+                    >
+                        {showForm ? 'Close' : '+ New Doctor'}
+                    </button>
+                </header>
+                {showForm && (
+                    <section className="card">
+                        <h2 className="card-title">New doctor</h2>
+                        <DoctorForm onCreated={() => setRefreshKey(k => k + 1)} />
+                    </section>
+                )}
+                <DoctorsTable refreshKey={refreshKey} />
+            </main>
         </div>
     );
 }

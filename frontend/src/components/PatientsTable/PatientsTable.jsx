@@ -1,6 +1,5 @@
 import {useState, useEffect} from 'react';
 import {getPatients} from '../../services/patients';
-import './PatientsTable.css';
 
 export default function PatientsTable({refreshKey}) {
     const [patients, setPatients] = useState([]);
@@ -35,35 +34,41 @@ export default function PatientsTable({refreshKey}) {
     }
     
     if (loading) {
-        return <div>Loading patients...</div>;
+        return <div className="card state">Loading patients...</div>;
     }
 
     if (error) {
-        return <div>Error loading patients. Please try again later.</div>;
+        return <div className="card state state--error">Error loading patients. Please try again later.</div>;
+    }
+
+    if (patients.length === 0) {
+        return <div className="card state">No patients registered yet.</div>;
     }
 
     return (
-        <div className="patients-table-div">
-            <table className="patients-table">
-                <thead>
-                    <tr>
-                        <th>Name</th>
-                        <th>CPF</th>
-                        <th>Birth Date</th>
-                        <th>Phone Number</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    {patients.map((patient) => (
-                        <tr key={patient.id}>
-                            <td>{patient.name}</td>
-                            <td>{formatCPF(patient.cpf)}</td>
-                            <td>{formatDate(patient.date_of_birth)}</td>
-                            <td>{patient.phone_number}</td>
+        <div className="card card--flush">
+            <div className="table-wrapper">
+                <table className="data-table">
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>CPF</th>
+                            <th>Birth Date</th>
+                            <th>Phone Number</th>
                         </tr>
-                    ))}
-                </tbody>
-            </table>
+                    </thead>
+                    <tbody>
+                        {patients.map((patient) => (
+                            <tr key={patient.id}>
+                                <td>{patient.name}</td>
+                                <td className="mono">{formatCPF(patient.cpf)}</td>
+                                <td>{formatDate(patient.date_of_birth)}</td>
+                                <td>{patient.phone_number}</td>
+                            </tr>
+                        ))}
+                    </tbody>
+                </table>
+            </div>
         </div>
     );
 }
