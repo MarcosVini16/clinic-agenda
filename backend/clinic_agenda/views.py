@@ -1,9 +1,7 @@
-from django.shortcuts import render
 from rest_framework import viewsets
 from .models import Doctor, Patient, Appointment
 from .serializers import DoctorSerializer, PatientSerializer, AppointmentSerializer
 
-# Create your views here.
 class DoctorViewSet(viewsets.ModelViewSet):
     queryset = Doctor.objects.all()
     serializer_class = DoctorSerializer

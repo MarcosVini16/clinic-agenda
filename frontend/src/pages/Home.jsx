@@ -11,7 +11,7 @@ export default function Home() {
                 <section className="card hero">
                     <span className="hero-eyebrow">Clinic Agenda</span>
                     <h1>Welcome to the Clinic Agenda</h1>
-                    <p>This is the home page.</p>
+                    <p>Register doctors and patients, then schedule appointments between them. Use the menu above to get started.</p>
                 </section>
             </main>
         </div>

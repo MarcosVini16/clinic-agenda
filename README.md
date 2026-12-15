@@ -40,7 +40,7 @@ python3 -m venv venv
 source venv/bin/activate        # Windows: venv\Scripts\activate
 
 # Install dependencies
-pip install django djangorestframework django-cors-headers faker pytest pytest-django
+pip install -r requirements.txt
 
 # Create the database
 python manage.py migrate
@@ -82,6 +82,8 @@ The app is now available at <http://localhost:5173>.
 | --------------------------- | ---------------------- | ---------------------------- | ----------------------------------------------- |
 | `frontend/.env`             | `VITE_API_URL`         | `http://localhost:8000/api`  | Base URL the frontend uses to call the API      |
 | `backend/core/settings.py`  | `CORS_ALLOWED_ORIGINS` | `http://localhost:5173`      | Origins allowed to call the API from a browser  |
+| Environment                 | `DJANGO_SECRET_KEY`    | random key per start (DEBUG only) | Django secret key; required when `DJANGO_DEBUG` is off |
+| Environment                 | `DJANGO_DEBUG`         | `True`                       | Set to `false` to turn debug mode off           |
 
 If you run the frontend on another port or host, add it to `CORS_ALLOWED_ORIGINS`.
 
@@ -123,13 +125,14 @@ npm run lint
 clinic-agenda/
 ├── backend/
 │   ├── manage.py
+│   ├── requirements.txt            # Python dependencies
 │   ├── pyproject.toml              # pytest configuration
 │   ├── core/                       # Django project: settings, root URLs, WSGI/ASGI
 │   │   ├── settings.py
 │   │   └── urls.py                 # Registers the API router under /api/
 │   └── clinic_agenda/              # Main Django app
 │       ├── models.py               # Doctor, Patient, Appointment
-│       ├── serializers.py          # DRF serializers (CPF masking lives here)
+│       ├── serializers.py          # DRF serializers (CPF masking and appointment validation)
 │       ├── views.py                # DRF ViewSets
 │       ├── admin.py
 │       ├── migrations/
@@ -159,7 +162,7 @@ clinic-agenda/
 
 ## Notes
 
-This is a prototype meant for local development. `DEBUG` is on, the `SECRET_KEY` is committed in `settings.py`, the API has no authentication and the database is a local SQLite file. Do not deploy it as it is.
+This is a prototype meant for local development. `DEBUG` is on by default, the API has no authentication and the database is a local SQLite file. Do not deploy it as it is.
 
 ## License
 

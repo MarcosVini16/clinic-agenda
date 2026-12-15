@@ -4,7 +4,6 @@ from django.core.exceptions import ValidationError
 from django.utils import timezone
 
 
-# Create your models here.
 class Doctor(models.Model):
     name = models.CharField(max_length=50)
     crm = models.CharField(max_length=13, unique=True, validators=[MinLengthValidator(13)])
